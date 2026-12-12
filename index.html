@@ -2,6 +2,11 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BiRAGAS Leukemia Walkthrough</title>
+<meta name="description" content="BiRAGAS explained through the AML FLT3 escalation model: a narrated film and an interactive walkthrough, with a killing curve you can drag between tolerance and resistance.">
+<meta property="og:title" content="BiRAGAS Leukemia Walkthrough">
+<meta property="og:description" content="A narrated film and an interactive walkthrough of the AML FLT3 escalation series.">
+<meta property="og:image" content="poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--navy:#0a1121;--navy2:#1c2b4c;--gold:#c9a96a;--red:#c8102e;--cyan:#60b2cc;
 --green:#56ab7a;--ink:#f2f4f8;--grey:#8a93a6;--line:#2a3a5c}
@@ -39,8 +44,6 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 color:var(--gold);border-radius:999px;padding:3px 11px;font-size:12px;margin:3px 4px 0 0}
 .bad{color:var(--red);font-weight:700}.good{color:var(--green);font-weight:700}
 .muted{color:var(--grey)}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
-.reveal.in{opacity:1;transform:none}
 footer{padding:46px 0 80px;color:var(--grey);font-size:13px}
 .pill{font-size:12px;color:var(--grey);border:1px solid var(--line);border-radius:999px;
 padding:3px 10px}
@@ -61,16 +64,32 @@ td{padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
   computed from the delivered tables. Drag the controls.</p>
 </header>
 
+<section><div class="num">The film</div>
+<h2>Nine minutes, narrated</h2>
+<p class="lede">The whole argument end to end: the experiment, the six findings that hold,
+the four that did not survive re-analysis, and the route to a causal claim the engine will
+license. The sections below let you handle the same ideas yourself.</p>
+<div class="card" style="padding:14px">
+<video controls preload="metadata" playsinline poster="poster.jpg"
+ src="BiRAGAS_Leukemia_Presentation.mp4"
+ style="width:100%;max-width:100%;border-radius:8px;display:block;background:var(--navy)">
+Your browser cannot play this video.
+<a href="BiRAGAS_Leukemia_Presentation.mp4" style="color:#c9a96a">Download it instead.</a>
+</video>
+<p class="muted" style="margin:10px 0 0">9 min 47 s, 1600 by 900.
+<a href="BiRAGAS_Leukemia_Presentation.mp4" download style="color:#c9a96a">Download the file</a>.</p>
+</div></section>
+
 <section class="reveal"><div class="num">One &middot; the problem</div>
 <h2>Most platforms hand you a ranked list</h2>
 <p class="lede">A list is an association. Nothing in it says a gene causes anything.
 BiRAGAS instead asks whether the evidence in hand licenses a causal claim at all, and
 refuses when it does not. <b>A refusal is a correct output.</b></p>
 <div class="grid g4" style="margin-top:22px">
-  <div class="card"><div class="stat" id="c1">0</div><div class="statlab">sequencing libraries</div></div>
-  <div class="card"><div class="stat" id="c2">0</div><div class="statlab">DEG tables read</div></div>
-  <div class="card"><div class="stat" id="c3">0</div><div class="statlab">gene results</div></div>
-  <div class="card"><div class="stat" id="c4">0</div><div class="statlab">distinct genes</div></div>
+  <div class="card"><div class="stat" id="c1">138</div><div class="statlab">sequencing libraries</div></div>
+  <div class="card"><div class="stat" id="c2">82</div><div class="statlab">DEG tables read</div></div>
+  <div class="card"><div class="stat" id="c3">24,204</div><div class="statlab">gene results</div></div>
+  <div class="card"><div class="stat" id="c4">6,347</div><div class="statlab">distinct genes</div></div>
 </div>
 <p class="muted" style="margin:10px 0 0;font-size:13px">Counts are from the 8 December delivery, which this page was built on. Matrices delivered since carry 77 and 75 libraries for MV-4-11 and MOLM-13, so any figure recomputed on a later matrix will differ. Every number on this page names the delivery it came from.</p>
 <div style="display:none">
@@ -179,9 +198,6 @@ const txt=(x,y,s,o={})=>{const t=el("text",Object.assign({x,y,fill:"#8a93a6",
 const ease=t=>t*t*(3-2*t);
 
 /* reveal on scroll */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)
-e.target.classList.add("in")}),{threshold:.12});
-document.querySelectorAll(".reveal").forEach(n=>io.observe(n));
 
 /* counters */
 function count(id,to,dur=1500){const n=document.getElementById(id);let s=null;
